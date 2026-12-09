@@ -1,26 +1,49 @@
 <h1>Agregar producto</h1>
 <hr>
 
-<form autocomplete="off">
+<form autocomplete="off" [formGroup]="myForm">
 
     <div class="row g-3 align-items-center mb-3">
-        <div class="col-auto">
+        <div
+            class="col-auto"
+        >
             <label>Nombre</label>
         </div>
-        <div class="col-auto">
-            <input type="text" class="form-control">
+        <div
+            class="col-auto"
+        >
+            <input
+                type="text"
+                [style.color]="color"
+                class="form-control"
+                formControlName="name"
+            >
         </div>
-        <div class="col-auto">
-            <span>Algo asd</span>
+        <div
+            class="col-auto"
+        >
+            <span
+                customLabel
+                [color]="color"
+            >Texto de ejemplo</span>
         </div>
     </div>
     
     <div class="row">
         <div class="col">
-            <button class="btn btn-success">
+            <button 
+                class="btn"
+                [style.background-color]="color"
+                (click)="changeColor()"
+            >
                 Cambiar color
             </button>
         </div>
     </div>
 
 </form>
+
+<div class="mt-5">
+    <p>Color: {{ color }}</p>
+    <pre>{{ myForm.get('name')?.errors | json }}</pre>
+</div>
