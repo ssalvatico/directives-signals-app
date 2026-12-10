@@ -17,10 +17,7 @@ export class CustomLabelDirective implements OnInit{
   }
 
   @Input('errors') set errors(value:ValidationErrors|null|undefined){
-    if(!value) return;
-
     this._errors = value;
-    console.log(Object.keys(this._errors));
     this.setErrorMessage();
 
   }
@@ -39,16 +36,22 @@ export class CustomLabelDirective implements OnInit{
   }
 
   setErrorMessage(){
-    if(!this._errors || !this.hostElement) return;
+    if(!this.hostElement) return;
+    if(!this._errors) {
+      this.hostElement.nativeElement.innerText = 'Campo válido';
+      return;
+    };
     switch (Object.keys(this._errors)[0]) {
       case 'required':
-        this.hostElement.nativeElement.innerText = 'required';
+        this.hostElement.nativeElement.innerText = 'Este campo es obligatorio.';
         break;
       case 'minlength':
-        this.hostElement.nativeElement.innerText = 'minlength';
+        const min = this._errors['minlength']['requiredLength'];
+        const current = this._errors['minlength']['actualLength'];
+        this.hostElement.nativeElement.innerText = `Debe tener al menos ${min} caracteres. (${current}/${min})`;
         break;
-      case 'email':
-        this.hostElement.nativeElement.innerText = 'email';
+      case 'pattern':
+        this.hostElement.nativeElement.innerText = 'Debe ser un email válido.';
         break;
     }
   }
