@@ -1,1 +1,45 @@
-<p>user-info-page works!</p>
+<h2>Información del Usuario</h2>
+<hr>
+
+<div class="row">
+    <div class="col-4">
+        <h3>Usuario Actual: {{ userId() }}</h3>
+        <button
+            class="btn btn-primary"
+            (click)="loadUser(userId() - 1)"
+        >Anterior
+        </button>
+
+        &nbsp;
+
+        <button
+            class="btn btn-primary"
+            (click)="loadUser(userId() + 1)"
+        >Siguiente
+        </button>
+    </div>
+    <div class="col-8">
+        @if (isLoading()) {
+            <h3>Cargando usuario...</h3>
+        }
+        @else if(currentUser(); as user) {
+            <div class="d-flex align-items-center gap-3">
+                <img
+                    [src]="user.avatar"
+                    alt="Avatar"
+                    class="rounded-circle" 
+                    width="70"
+                    height="70"
+                />
+                <div>
+                    <h4 class="mb-1 fw-semibold">{{ fullName() }}</h4>
+                    <p class="mb-0 text-muted">{{ user.email }}</p>
+                    <!-- <small class="text-secondary">Usuario: {{ currentUser()?.first_name }}</small> -->
+                </div>
+            </div>
+        }
+        @else {
+            <h3 class="text-danger">Usuario no encontrado</h3>
+        }
+    </div>
+</div>
