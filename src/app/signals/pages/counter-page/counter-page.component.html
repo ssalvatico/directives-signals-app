@@ -1,1 +1,24 @@
-<p>counter-page works!</p>
+<h2>Counter: {{ counter() }}</h2>
+<hr>
+<h2>Squared Counter: {{ squaredCounter() }}</h2>
+<hr>
+<h2>Cubed Counter: {{ cubedCounter() }}</h2>
+<hr>
+
+<div class="d-flex gap-2">
+    <button
+        class="btn btn-counter"
+        (click)="updateCounter(+1)"
+    >+1
+    </button>
+    <button
+        class="btn btn-counter"
+        (click)="updateCounter(-1)"
+    >-1
+    </button>
+    <button
+        class="btn btn-counter"
+        (click)="resetCounter()"
+    >Reset
+    </button>
+</div>

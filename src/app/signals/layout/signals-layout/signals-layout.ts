@@ -16,7 +16,6 @@ import { Component } from '@angular/core';
       </aside>
 
       <main class="col">
-        signals-layout works!
         <router-outlet></router-outlet>
       </main>
 

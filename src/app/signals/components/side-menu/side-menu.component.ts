@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 interface MenuItem {
   title:string,
@@ -24,7 +24,7 @@ interface MenuItem {
 })
 export class SideMenuComponent {
   
-  public menuItems:MenuItem[] = [
+  private _menuItems = signal<MenuItem[]>([
     {
       title: 'Contador',
       route: 'counter',
@@ -40,6 +40,10 @@ export class SideMenuComponent {
       route: 'userInfo',
       icon: 'bi bi-person'
     },
-  ];
+  ]);
+  public menuItems = this._menuItems.asReadonly()();
+
+  // public menuItems:MenuItem[] = [
+  // ];
 
 }
