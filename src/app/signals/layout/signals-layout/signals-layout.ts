@@ -4,16 +4,25 @@ import { Component } from '@angular/core';
   selector: 'app-signals-layout',
   standalone: false,
   template: `
-  <div class="row mt-2">
-    <div class="col-2">
-      Menu
-    </div>
+  <div class="container-fluid">
+    <div class="row mt-2">
 
-    <div class="col-10">
-      signals-layout works!
-      <router-outlet></router-outlet>
+      <aside class="col-auto">
+        <h3>Menú</h3>
+        <hr>
+        <nav>
+          <signals-side-menu />
+        </nav>
+      </aside>
+
+      <main class="col">
+        signals-layout works!
+        <router-outlet></router-outlet>
+      </main>
+
     </div>
   </div>
+
   `,
   styles: `
   :host{
