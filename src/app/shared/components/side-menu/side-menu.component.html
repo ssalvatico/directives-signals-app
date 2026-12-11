@@ -1,0 +1,15 @@
+<ul class="list-group">
+    @for (key of menuKeys; track $index) {   
+        @for (item of menu[key]; track $index) {
+            <li 
+                class="list-group-item"
+                [routerLink]="[ `/${key}/${item.route}` ]"
+                routerLinkActive="active"
+            >
+                <i [ngClass]="item.icon"></i>
+                {{ item.title }}
+            </li>
+        }
+        @if(!$last){ <hr> }
+    }
+</ul>

@@ -3,10 +3,17 @@ import { CommonModule } from '@angular/common';
 
 import { SignalsRoutingModule } from './signals-routing.module';
 import { SignalsLayout } from './layout/signals-layout/signals-layout';
-import { SideMenuComponent } from './components/side-menu/side-menu.component';
+import { SideMenuComponent } from '../shared/components/side-menu/side-menu.component';
+import { PropertiesPageComponent } from './pages/properties-page/properties-page.component';
 
 @NgModule({
-  declarations: [SignalsLayout, SideMenuComponent],
-  imports: [CommonModule, SignalsRoutingModule],
+  declarations: [SignalsLayout, PropertiesPageComponent],
+  imports: [
+    CommonModule,
+    SignalsRoutingModule,
+    
+    
+    SideMenuComponent,
+  ],
 })
 export class SignalsModule {}

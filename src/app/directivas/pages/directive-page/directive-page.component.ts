@@ -3,10 +3,14 @@ import { FormBuilder, Validators } from '@angular/forms';
 
 @Component({
   standalone: false,
-  styleUrl: './product-page.component.css',
-  templateUrl: './product-page.component.html',
+  styles: `
+  :host{
+    display: block;
+  }
+  `,
+  templateUrl: './directive-page.component.html',
 })
-export class ProductPageComponent {
+export class DirectivePageComponent {
 
   // Inyección de dependencias "moderna"
   private formBuilder = inject(FormBuilder);
@@ -15,7 +19,7 @@ export class ProductPageComponent {
   public color:string = 'green';
 
   public myForm = this.formBuilder.group({
-    name: ['', [Validators.required, Validators.minLength(6), Validators.pattern(this.emailPattern)], ],
+    email: ['', [Validators.required, Validators.minLength(6), Validators.pattern(this.emailPattern)], ],
   });
 
   changeColor(){

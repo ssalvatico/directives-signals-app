@@ -3,8 +3,8 @@ import { RouterModule, Routes } from '@angular/router';
 
 const routes: Routes = [
   {
-    path: 'products',
-    loadChildren: () => import('./products/products.module').then((m) => m.ProductsModule),
+    path: 'directives',
+    loadChildren: () => import('./directivas/directive.module').then((m) => m.DirectiveModule),
   },
   {
     path: 'signals',
@@ -12,7 +12,7 @@ const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: 'products',
+    redirectTo: 'directives',
   },
 ];
 

@@ -1,4 +1,4 @@
-<h1>Agregar producto</h1>
+<h1>Directivas</h1>
 <hr>
 
 <form autocomplete="off" [formGroup]="myForm">
@@ -7,7 +7,7 @@
         <div
             class="col-auto"
         >
-            <label>Nombre</label>
+            <label>Inserte un email:</label>
         </div>
         <div
             class="col-auto"
@@ -16,7 +16,7 @@
                 type="text"
                 [style.color]="color"
                 class="form-control"
-                formControlName="name"
+                formControlName="email"
             >
         </div>
         <div
@@ -25,7 +25,7 @@
             <span
                 customLabel
                 [color]="color"
-                [errors]="myForm.get('name')?.errors"
+                [errors]="myForm.get('email')?.errors"
             >Texto de ejemplo</span>
         </div>
     </div>
@@ -46,5 +46,5 @@
 
 <div class="mt-5">
     <p>Color: {{ color }}</p>
-    <pre>{{ myForm.get('name')?.errors | json }}</pre>
+    <pre>{{ myForm.get('email')?.errors | json }}</pre>
 </div>

@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { CustomLabelDirective } from './directives/customLabel.directive';
+import { SideMenuComponent } from './components/side-menu/side-menu.component';
 
 
 @NgModule({
@@ -8,7 +9,7 @@ import { CustomLabelDirective } from './directives/customLabel.directive';
         CommonModule
     ],
     declarations: [
-        CustomLabelDirective
+        CustomLabelDirective,
     ],
     exports: [
         CustomLabelDirective,

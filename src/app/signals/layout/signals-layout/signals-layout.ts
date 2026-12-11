@@ -11,7 +11,7 @@ import { Component } from '@angular/core';
         <h3>Menú</h3>
         <hr>
         <nav>
-          <signals-side-menu />
+          <side-menu />
         </nav>
       </aside>
 
@@ -27,6 +27,7 @@ import { Component } from '@angular/core';
   :host{
     display: block;
   }
+
   `,
 })
 export class SignalsLayout {}
