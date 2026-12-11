@@ -51,7 +51,7 @@ export class SideMenuComponent {
         icon: 'bi bi-arrow-left-right'
       },
       {
-        title: 'Información',
+        title: 'Usuarios',
         route: 'userInfo',
         icon: 'bi bi-person'
       },  

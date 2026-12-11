@@ -6,13 +6,8 @@ import { Component, computed, signal } from '@angular/core';
   :host{
     display: block;
   }
-  .btn-counter{
-    background-color: #9629fc;
-    color: white;
-    border-radius: 15px;
-  }
-  .btn-counter:hover{
-    background-color: #a74aff;
+  h2{
+    font-variant-numeric: tabular-nums;
   }
   `,
   templateUrl: './counter-page.component.html',

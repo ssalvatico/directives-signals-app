@@ -1,1 +1,206 @@
-/* You can add global styles to this file, and also import other style files */
+/* ============================================================
+   Tema: crema + verde, minimalista, fondo de puntos con efecto
+   ============================================================ */
+
+/* Permite animar la posición del "foco" del mouse sobre el fondo */
+@property --mx {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 50vw;
+}
+@property --my {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 50vh;
+}
+
+:root {
+  --cream: #f6f0e1;
+  --surface: #fbf7ec;
+  --ink: #1f2a22;
+  --ink-soft: #5d6559;
+  --line: #e3d8bd;
+  --green: #2e6b4e;
+  --green-hover: #245740;
+  --green-soft: #dde8d6;
+  --dot: #cdc2a3;
+
+  --mx: 50vw;
+  --my: 50vh;
+  transition: --mx 0.3s ease-out, --my 0.3s ease-out;
+}
+
+html,
+body {
+  background-color: var(--cream);
+  color: var(--ink);
+}
+
+body {
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Capa 1: puntos base, siempre visibles */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-size: 26px 26px;
+}
+
+body::before {
+  background-image: radial-gradient(var(--dot) 1.3px, transparent 1.6px);
+}
+
+/* Capa 2: puntos verdes que se revelan alrededor del cursor */
+body::after {
+  background-image: radial-gradient(var(--green) 2px, transparent 2.4px);
+  -webkit-mask-image: radial-gradient(circle 170px at var(--mx) var(--my), #000 0%, transparent 100%);
+  mask-image: radial-gradient(circle 170px at var(--mx) var(--my), #000 0%, transparent 100%);
+}
+
+/* ---------- Tipografía ---------- */
+h1,
+h2,
+h3,
+h4,
+h5 {
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: 2.25rem;
+}
+
+hr {
+  border-color: var(--line);
+  opacity: 1;
+  margin: 1.5rem 0;
+}
+
+label {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.text-muted {
+  color: var(--ink-soft) !important;
+}
+
+/* ---------- Botones (verde) ---------- */
+.btn,
+.btn-primary {
+  background-color: var(--green);
+  border: none;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 500;
+  padding: 0.5rem 1.3rem;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus,
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--green-hover);
+  color: #fff;
+  box-shadow: 0 6px 16px -6px rgba(46, 107, 78, 0.55);
+  transform: translateY(-1px);
+}
+
+.btn:active,
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn:focus-visible,
+.btn-primary:focus-visible {
+  outline: 3px solid rgba(46, 107, 78, 0.35);
+  outline-offset: 2px;
+}
+
+/* ---------- Inputs ---------- */
+.form-control {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  padding: 0.55rem 0.8rem;
+}
+
+.form-control:focus {
+  background-color: var(--surface);
+  border-color: var(--green);
+  box-shadow: 0 0 0 0.2rem rgba(46, 107, 78, 0.18);
+  color: var(--ink);
+}
+
+/* ---------- Menú lateral ---------- */
+.list-group-item {
+  background-color: transparent;
+  border: none;
+  border-radius: 10px;
+  color: var(--ink-soft);
+  margin-bottom: 0.25rem;
+  padding: 0.6rem 0.9rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.list-group-item:hover {
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+.list-group-item.active {
+  background-color: var(--green-soft);
+  color: var(--green);
+  font-weight: 500;
+}
+
+/* ---------- Ajustes de Bootstrap a la paleta ---------- */
+.rounded-circle {
+  border: 3px solid var(--surface);
+  box-shadow: 0 4px 14px -6px rgba(31, 42, 34, 0.35);
+}
+
+pre {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+}
+
+.btn-outline-secondary,
+.btn-secondary {
+  background-color: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.btn-outline-secondary:hover,
+.btn-secondary:hover {
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+/* Respeta usuarios que prefieren menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    transition: none;
+  }
+  .btn,
+  .btn-primary,
+  .list-group-item {
+    transition: none;
+  }
+}
